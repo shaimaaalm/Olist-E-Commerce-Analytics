@@ -1,0 +1,34 @@
+/*
+===============================================================================
+File:        03_indexing.sql
+Purpose:     Database Indexing for Query Optimization
+Description: Creates strategic indexes on frequently joined foreign keys and
+             filtered columns (e.g., price, customer_city, category_name)
+             to eliminate full table scans and accelerate analytical KPI queries
+             and dashboard performance.
+===============================================================================
+*/
+
+select *
+from olist_order_items
+create nonclustered columnstore index inx_order on olist_order_items (price)
+===============================================================================
+
+select *
+from olist_customers
+create nonclustered columnstore index inx_city on olist_customers (customer_city)
+===============================================================================
+
+select *
+from olist_products
+create nonclustered columnstore index inx_product_name on olist_product(product_category_name)
+===============================================================================
+
+select *
+from olist_orders
+create nonclustered columnstore index inx_order_statue on olist_orders (order_status)
+===============================================================================
+
+select *
+from olist_sellers
+create nonclustered columnstore index inx_seller_city on olist_sellers (seller_city)
